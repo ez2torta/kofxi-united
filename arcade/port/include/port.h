@@ -44,7 +44,9 @@ long port_host(long ch);                /* and back: for the tables that end wit
 
 /* the variables of a file start at a multiple of 4, as SHC's linker leaves them: the game reads
  * some of them as one structure across files */
+#ifndef __wasm__      /* its assembler has no such directives: the layout there is still to be solved */
 __asm__(".data\n\t.balign 4\n\t.bss\n\t.balign 4\n\t.text");
+#endif
 
 /* the game takes short, char and float arguments out of a variable list. Here they travel as int
  * and double */

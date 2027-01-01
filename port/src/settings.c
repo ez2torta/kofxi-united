@@ -73,6 +73,9 @@ static const char *const sets[] = { "CASUAL", "FT3", "FT5", "FT10", 0 };
 static const char *const times[] = { "10 SECONDS", "20 SECONDS", "30 SECONDS", 0 };
 static const char *const heights[] = { "480", "720", "960", "1080", "1440", 0 };
 static const char *const stages[] = { "AS THE GAME", "CAMBODIA", "JAPAN", "AMERICA", "RUSSIA", "SOUTH", "ITALY", "SPAIN", "BOSS 1", "BOSS 2", 0 };
+/* the order of fight_tunes_adx (sound.c) */
+static const char *const fight_tunes[] = { "AS THE GAME", "AGENTS TEAM", "FATAL FURY TEAM", "IKARI TEAM", "KYO TEAM", "ART OF FIGHTING TEAM", "ASH TEAM",
+    "K' TEAM", "SILBER / JAZU", "GAI / ADELHEID", "HAYATE", "GAROU MOTW TEAM", "ANTI-KYOKUGEN TEAM", "RIVAL TEAM", "PSYCHO SOLDIER TEAM", 0 };
 #else
 static const char *const icons[] = { "AUTO", "PLAYSTATION", "XBOX", 0 };
 static const char *const powers[] = { "NORMAL", "RECOVERY", "RECOVERY 1P", "RECOVERY 2P", "FULL", "FULL 1P", "FULL 2P", "EMPTY", "1 STOCK", "2 STOCKS", 0 };
@@ -185,6 +188,7 @@ const OPTION option_table[] = {
 #endif
 #ifdef OF_ARCADE
     { GAME, "stage", "STAGE", &options.stage, 0, 9, 0, stages, 0, "OF EVERY FIGHT, FROM THE NEXT ONE", "MATCH" },
+    { GAME, "fight_music", "FIGHT MUSIC", &options.fight_music, 0, 14, 0, fight_tunes, 0, "BY THE TEAM THAT BRINGS EACH TUNE. FROM THE NEXT TIME ONE STARTS" },
 #else
     { GAME, "stage", "STAGE", &options.stage, 0, 17, 0, stages, 0, "FROM THE NEXT FIGHT ON. PRACTICE HAS ITS OWN, AND CHALLENGES", "MATCH" },
 #endif

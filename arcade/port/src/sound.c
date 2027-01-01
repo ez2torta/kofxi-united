@@ -496,8 +496,28 @@ void ADXT_SetOutVol(ADXT *p, long tenths)
     p->gain = p->tenths <= -999 ? 0.0f : powf(10.0f, p->tenths / 200.0f);
 }
 
+/* FIGHT MUSIC: the chosen one in place of any of the fights' tunes; the fanfares and the menus' stay */
+static const char *fight_music(const char *name)
+{
+    static const unsigned short fight_tunes_adx[] = { 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x80, 0x81, 0x82, 0x83, 0xAD, 0xAE, 0xB3, 0x153 };
+    static const unsigned short of_fights[] = { 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x80, 0x81, 0x82, 0x83, 0xAD, 0xAE, 0xB1, 0xB3, 0x12A, 0x14F,
+        0x150, 0x151, 0x152, 0x153, 0x155, 0x156, 0x157, 0x158, 0x159, 0x15A, 0x15B, 0x15D, 0x15E };
+    static char to[16];
+    unsigned long n;
+    size_t i;
+
+    if (!options.fight_music || (name[0] | 32) != 'a' || (name[1] | 32) != 'd' || (name[2] | 32) != 'x') return name;
+    n = strtoul(name + 3, 0, 16);
+    for (i = 0; i < sizeof of_fights / sizeof *of_fights; i++) if (of_fights[i] == n) {
+        snprintf(to, sizeof to, "ADX%04X.ADX", fight_tunes_adx[options.fight_music - 1]);
+        return to;
+    }
+    return name;
+}
+
 void ADXT_StartFname(ADXT *p, const char *name)
 {
+    name = fight_music(name);
     long size = 0;
     unsigned char *f = file_kept(name, &size);
     void *h = f ? 0 : gdFsOpen(name, 0);

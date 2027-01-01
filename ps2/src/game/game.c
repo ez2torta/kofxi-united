@@ -1812,6 +1812,9 @@ void round_free(TASK *t)
     return;
 }
 
+#ifdef KOFXI_PORT
+int training_music(int drawn);          /* port/src/only.c */
+#endif
 /* the music of the stage: on (a) or off for the boss stage */
 void stage_music(int a)
 {
@@ -1853,6 +1856,9 @@ void stage_music(int a)
         }
         m = D_003C07B0[b];
     }
+#ifdef KOFXI_PORT
+    m = training_music(m);
+#endif
     if (a) {
         if (g_story_step == 7) {
             music_stop();

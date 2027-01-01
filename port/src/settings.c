@@ -66,6 +66,9 @@ static const char *const updates[] = { "OFF", "ASK ME", "AUTOMATIC", 0 };
 #ifndef ARCADE_ALONE
 static const char *const confirms[] = { "CIRCLE", "CROSS", 0 };
 #endif
+/* the order of fight_tunes_adx (arcade/port/src/sound.c) and of training_music (ps2/port/src/only.c) */
+static const char *const fight_tunes[] = { "AS THE GAME", "AGENTS TEAM", "FATAL FURY TEAM", "IKARI TEAM", "KYO TEAM", "ART OF FIGHTING TEAM", "ASH TEAM",
+    "K' TEAM", "SILBER / JAZU", "GAI / ADELHEID", "HAYATE", "GAROU MOTW TEAM", "ANTI-KYOKUGEN TEAM", "RIVAL TEAM", "PSYCHO SOLDIER TEAM", 0 };
 #ifdef OF_ARCADE
 static const char *const speeds[] = { "SLOW", "SLIGHTLY SLOW", "NORMAL", "SLIGHTLY FAST", "FAST", 0 };
 static const char *const limits[] = { "NO LIMIT", "10 WINS", "20 WINS", "30 WINS", 0 };
@@ -73,9 +76,6 @@ static const char *const sets[] = { "CASUAL", "FT3", "FT5", "FT10", 0 };
 static const char *const times[] = { "10 SECONDS", "20 SECONDS", "30 SECONDS", 0 };
 static const char *const heights[] = { "480", "720", "960", "1080", "1440", 0 };
 static const char *const stages[] = { "AS THE GAME", "CAMBODIA", "JAPAN", "AMERICA", "RUSSIA", "SOUTH", "ITALY", "SPAIN", "BOSS 1", "BOSS 2", 0 };
-/* the order of fight_tunes_adx (sound.c) */
-static const char *const fight_tunes[] = { "AS THE GAME", "AGENTS TEAM", "FATAL FURY TEAM", "IKARI TEAM", "KYO TEAM", "ART OF FIGHTING TEAM", "ASH TEAM",
-    "K' TEAM", "SILBER / JAZU", "GAI / ADELHEID", "HAYATE", "GAROU MOTW TEAM", "ANTI-KYOKUGEN TEAM", "RIVAL TEAM", "PSYCHO SOLDIER TEAM", 0 };
 #else
 static const char *const icons[] = { "AUTO", "PLAYSTATION", "XBOX", 0 };
 static const char *const powers[] = { "NORMAL", "RECOVERY", "RECOVERY 1P", "RECOVERY 2P", "FULL", "FULL 1P", "FULL 2P", "EMPTY", "1 STOCK", "2 STOCKS", 0 };
@@ -191,6 +191,7 @@ const OPTION option_table[] = {
     { GAME, "fight_music", "FIGHT MUSIC", &options.fight_music, 0, 14, 0, fight_tunes, 0, "BY THE TEAM THAT BRINGS EACH TUNE. FROM THE NEXT TIME ONE STARTS" },
 #else
     { GAME, "stage", "STAGE", &options.stage, 0, 17, 0, stages, 0, "FROM THE NEXT FIGHT ON. PRACTICE HAS ITS OWN, AND CHALLENGES", "MATCH" },
+    { GAME, "fight_music", "FIGHT MUSIC", &options.fight_music, 0, 14, 0, fight_tunes, 0, "BY THE TEAM THAT BRINGS EACH TUNE. FROM THE NEXT TIME ONE STARTS" },
 #endif
     { GAME, "select_time", "SELECT TIME", &options.select_time, 0, 1, 0, limitless, 0, "TO CHOOSE CHARACTERS, LEADER AND ORDER" },
 #ifdef OF_ARCADE

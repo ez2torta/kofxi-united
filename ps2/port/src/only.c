@@ -22,3 +22,10 @@ void game_signs(FIGHT_SIGNS *to)
 
 /* stage.c asks which one: 0 to 16 */
 int training_stage(int drawn) { return options.stage ? options.stage - 1 : drawn; }
+
+/* FIGHT MUSIC: the game's number for each tune, in the menu's order (the arcade version's in its sound.c) */
+int training_music(int drawn)
+{
+    static const unsigned char tunes[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 17, 25 };
+    return options.fight_music ? tunes[options.fight_music - 1] : drawn;
+}

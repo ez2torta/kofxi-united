@@ -23,6 +23,7 @@
 #include "pads.h"
 #include "point.h"
 #include "dummy.h"
+#include "training.h"
 #include "place.h"
 #include "united.h"
 #include "keys.h"
